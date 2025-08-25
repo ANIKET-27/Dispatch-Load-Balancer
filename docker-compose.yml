@@ -1,0 +1,39 @@
+
+
+services:
+  # PostgreSQL Database for transactional data
+  postgres:
+    image: postgres:14-alpine
+    container_name: dispatch-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=dispatch_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Redis for Geospatial Indexing and Caching
+  redis:
+    image: redis:7-alpine
+    container_name: chat-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  # RabbitMQ for Event-Driven Communication
+  rabbitmq:
+    image: rabbitmq:3.11-management-alpine
+    container_name: dispatch-rabbitmq
+    ports:
+      - "5672:5672"   # AMQP port
+      - "15672:15672" # Management UI
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+
+volumes:
+  postgres_data:
+  redis_data:

@@ -1,0 +1,12 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: EUREKA-SERVER
+
+# These properties are essential for a standalone Eureka server
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
